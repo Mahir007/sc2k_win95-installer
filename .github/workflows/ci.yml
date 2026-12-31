@@ -15,8 +15,8 @@ on:
 
 # A newer push to the same branch cancels the run for the older one.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_call' && !startsWith(github.ref, 'refs/tags/') }}
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 permissions:
   contents: read
@@ -131,7 +131,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: release
+          name: release-windows
           path: |
             dist/sc2k_install.zip
             dist/sc2k_install.zip.sha256
@@ -147,7 +147,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: release
+          name: release-windows
           path: dist
       - name: Check the archive
         shell: pwsh
