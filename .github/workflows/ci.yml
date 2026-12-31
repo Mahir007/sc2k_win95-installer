@@ -5,7 +5,6 @@ on:
     branches: ['**']
     paths-ignore: ['**.md', LICENSE]
   workflow_dispatch:
-  # release.yml runs this to test and build a tagged version.
   workflow_call:
     inputs:
       version:
@@ -13,7 +12,6 @@ on:
         type: string
         required: true
 
-# A newer push to the same branch cancels the run for the older one.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
@@ -87,9 +85,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The script in the repository says its version is 0.0.0-dev. The copy
-      # in the archive gets the release's version, with the commit for a
-      # pre-release, or 0.0.0-dev+<commit>.
       - name: Put the version in the script
         id: version
         env:
@@ -138,8 +133,6 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # The checks a user's PC would make: Windows extracts the archive, and the
-  # script in it starts under both PowerShells and says its version.
   check:
     needs: build
     runs-on: windows-2022

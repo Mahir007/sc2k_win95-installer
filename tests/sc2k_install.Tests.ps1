@@ -2,7 +2,6 @@ BeforeAll {
     $script:ScriptPath = Join-Path $PSScriptRoot '..\src\sc2k_install.ps1'
     . $ScriptPath
 
-    # Runs the script in a new process and returns its exit code and output
     function Invoke-Script {
         param([string[]]$Arguments)
         $exe = (Get-Process -Id $PID).Path
@@ -15,7 +14,6 @@ BeforeAll {
 }
 
 Describe 'Parameters' {
-    # The release workflow puts the tag's version in the copy it publishes
     It 'prints the version for -Version, which is 0.0.0-dev outside a release' {
         $r = Invoke-Script @('-Version')
         $r.ExitCode | Should -Be 0

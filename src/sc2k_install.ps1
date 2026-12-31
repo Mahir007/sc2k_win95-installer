@@ -98,7 +98,6 @@ function Get-Paths {
         UninstShortcut  = Join-Path $startMenuDir "Uninstall $UninstallDisplayName.lnk"
         UninstIcon      = Join-Path $installDir 'Uninstall.ico'
         DesktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'SimCity 2000.lnk'
-        # Where saved cities are zipped before a reinstall or uninstall
         BackupDir       = [Environment]::GetFolderPath('MyDocuments')
         UninstallKey    = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$UninstallKeyName"
         CompatKey       = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
@@ -123,8 +122,6 @@ function Write-Warn {
     Write-Host "Warning: $Message" -ForegroundColor Yellow
 }
 
-# Prompts until one of $Choices (single letters) is entered. Enter alone
-# returns $Default.
 function Read-Choice {
     param(
         [string]$Prompt,
@@ -141,9 +138,8 @@ function Read-Choice {
     }
 }
 
-# Reads a line with $Default shown selected, like a text box in the original
-# installer: typing replaces it and Enter keeps it. An empty answer also
-# gives $Default.
+# $Default is shown selected, like a text box in the original installer:
+# typing replaces it and Enter keeps it.
 function Read-WithDefault {
     param([string]$Prompt, [string]$Default)
 
@@ -180,7 +176,6 @@ function Read-WithDefault {
     }
     $text = $text.Trim()
     if (-not $selected -and -not $text) {
-        # Show the name that will be used
         [Console]::SetCursorPosition($left, $top)
         Write-Host $Default -NoNewline
     }
@@ -201,7 +196,6 @@ function ConvertTo-ArgumentString {
     ($Arguments | ForEach-Object { '"' + ($_ -replace '"', '\"') + '"' }) -join ' '
 }
 
-# Turns bound parameters back into command-line arguments
 function ConvertTo-ParameterList {
     param([hashtable]$Bound)
 
@@ -242,7 +236,6 @@ function Start-Elevated {
     }
 }
 
-# True if $Exception, or one it wraps, says the UAC prompt was declined
 function Test-ElevationDeclined {
     param([Exception]$Exception)
 
@@ -252,8 +245,8 @@ function Test-ElevationDeclined {
     [bool]($e -and $e.NativeErrorCode -eq 1223)
 }
 
-# An install is detected by the Installed apps entry, which is written as the
-# last step of a successful install.
+# The Installed apps entry is written as the last step of a successful
+# install.
 function Get-ExistingInstall {
     param($Paths)
 
@@ -263,7 +256,6 @@ function Get-ExistingInstall {
     }
 }
 
-# True if $Path is a symbolic link that points at $Target.
 function Test-LinkPointsTo {
     param([string]$Path, [string]$Target)
 
@@ -280,7 +272,6 @@ function Test-PathEntry {
     [bool](Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue)
 }
 
-# Removes a directory symlink without touching what it points to.
 # Remove-Item -Recurse on a link can delete the target's contents in 5.1.
 function Remove-DirectoryLink {
     param([string]$Path)
@@ -343,8 +334,7 @@ function Get-RelativePath {
     $Path.Substring($Root.TrimEnd('\', '/').Length + 1)
 }
 
-# Records a hash of each city that ships with the game, so a backup can leave
-# them out.
+# So a backup can leave out the cities that ship with the game.
 function Write-CityManifest {
     param([string]$Root, [string]$Manifest)
 
@@ -353,8 +343,6 @@ function Write-CityManifest {
     } | Set-Content -LiteralPath $Manifest -Encoding UTF8
 }
 
-# Returns the .sc2 files under $Root that the user saved: ones not in the
-# manifest, or changed since install.
 function Get-UserCity {
     param([string]$Root, [string]$Manifest)
 
@@ -373,8 +361,6 @@ function Get-UserCity {
     }
 }
 
-# Zips the user's saved cities into the backup folder, after asking. Returns $false if
-# the user chose to stop.
 function Backup-UserCity {
     param($Paths)
 
@@ -431,7 +417,6 @@ function New-Shortcut {
     }
 }
 
-# Moves the folder or link that was at C:\DATA before install back into place.
 function Restore-DataFolder {
     param($Paths)
 
@@ -451,16 +436,14 @@ function Restore-DataFolder {
     Remove-Item -Path $Paths.StateKey -Recurse -Force
 }
 
-# File types the original installer registers. Program is the Get-Paths
-# property for the exe that opens them and provides the icon.
+# The ones the original installer registers. Program is a Get-Paths property.
 $FileTypes = @(
     @{ Extension = '.sc2'; ProgId = 'SimCity2000.Document.City'; Name = 'SimCity 2000 City'; Program = 'PatchedExe'; Icon = 1 }
     @{ Extension = '.scn'; ProgId = 'SimCity2000.Document.Scenario'; Name = 'SimCity 2000 Scenario'; Program = 'PatchedExe'; Icon = 2 }
     @{ Extension = '.mif'; ProgId = 'SimCity2000.Document.TileSet'; Name = 'SimCity 2000 Graphics Set'; Program = 'UrkExe'; Icon = 1 }
 )
 
-# App Paths the original installer registers, by the name Run resolves, and
-# the Get-Paths property each points at
+# The ones the original installer registers, each with a Get-Paths property.
 $AppPaths = @{ 'SimCity.exe' = 'PatchedExe'; 'WinScurk.exe' = 'UrkExe' }
 
 function Set-KeyDefault {
@@ -479,7 +462,6 @@ function Remove-EmptyKey {
     }
 }
 
-# Tells Explorer to pick up new or removed file types and icons
 function Update-ShellAssociation {
     try {
         if (-not ('Sc2kInstaller.Shell' -as [type])) {
@@ -492,9 +474,8 @@ function Update-ShellAssociation {
     }
 }
 
-# Registers the file types per user, with the same names and icons the
-# original installer uses. Cities and scenarios open through the launcher so
-# SC2KRepainter runs too.
+# The names and icons are the original installer's. Cities and scenarios open
+# through the launcher so SC2KRepainter runs too.
 function Register-FileAssociation {
     param($Paths)
 
@@ -544,9 +525,8 @@ function Remove-FileAssociation {
     }
 }
 
-# Removes everything an install creates. Used by uninstall, by reinstall, and
-# to roll back a failed install. -KeepDataBackup leaves a moved C:\DATA where
-# it is, for when a new install follows.
+# -KeepDataBackup leaves a moved C:\DATA where it is, for when a new install
+# follows.
 function Remove-Installation {
     param($Paths, [switch]$KeepDataBackup)
 
@@ -596,8 +576,8 @@ function Remove-Installation {
     }
 }
 
-# The game's settings, which SC2000X writes. Uninstall and rollback remove
-# them; reinstall keeps them.
+# SC2000X writes these. Uninstall and rollback remove them; reinstall keeps
+# them.
 function Remove-GameSetting {
     param($Paths)
     if (Test-Path $Paths.GameSettingsKey) {
@@ -622,8 +602,7 @@ function Invoke-Uninstall {
     0
 }
 
-# Sets up C:\DATA, which the game reads its intro movies from. Returns $false
-# if the user cancelled.
+# The game reads its intro movies from C:\DATA.
 function Install-DataLink {
     param($Paths)
 
@@ -666,8 +645,6 @@ function Install-DataLink {
     $true
 }
 
-# Extracts the game's folders and the uninstaller's icon from the ISO into
-# $TempDir. Returns their paths by name.
 function Expand-GameFile {
     param([string]$IsoPath, [string]$TempDir, [string]$GitHubToken)
 
@@ -782,8 +759,8 @@ function Invoke-Install {
     }
 }
 
-# Copies the game into place and sets it up. Everything here is undone by
-# Remove-Installation if it fails.
+# Remove-Installation has to undo everything here, because it runs if this
+# fails.
 function Install-Game {
     param($Paths, [hashtable]$Extracted, [string]$ScriptCopy)
 

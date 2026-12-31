@@ -1,17 +1,3 @@
-<#
-.SYNOPSIS
-    Writes the notes for a GitHub release from the commits since the last tag.
-.DESCRIPTION
-    The notes have the tag's summary, a download table of the archives the
-    release's .sha256 files name, the commits by their Conventional Commits
-    type, and the checksums. Breaking changes, features, fixes, performance
-    and documentation get a section each; every other commit goes in a
-    collapsed list. A commit and its revert are both left out. A pre-release
-    is compared with the previous tag, a release with the previous release,
-    so its notes cover its pre-releases too.
-.EXAMPLE
-    ./New-ReleaseNotes.ps1 -Tag v1.0.0 -Repository Mahir007/sc2k_win95-installer -Sha256File dist/sc2k_install.zip.sha256 -OutFile dist/notes.md
-#>
 [CmdletBinding()]
 param(
     [string]$Tag,
@@ -35,17 +21,14 @@ $Emoji = @{
     Dot         = [char]::ConvertFromUtf32(0x00B7)
 }
 
-# The files a release has, in the order of the download table: a glob for the
-# name, its system, and its link text, or '' for the file's name
+# A glob for the name, the system, and the link text, or '' for the file's
+# name
 $Files = @(
     @{ Glob = 'sc2k_install.zip'; System = 'Windows'; Link = '' }
 )
 
-# Longer names for systems' rows in the download table
 $RowNames = @{}
 
-# How to check a file on each system: the heading, the code block's language,
-# and the command, with {file} for the file's name
 $Checks = @{
     Windows = @{ Heading = 'Windows, in PowerShell'; Lang = 'powershell'; Command = '$hash, $file = (Get-Content ''{file}.sha256'') -split ''\s+''; (Get-FileHash $file).Hash -eq $hash' }
     macOS   = @{ Heading = 'macOS'; Lang = 'sh'; Command = 'shasum -a 256 -c ''{file}.sha256''' }
@@ -53,8 +36,8 @@ $Checks = @{
     Android = @{ Heading = 'Android'; Lang = 'sh'; Command = 'sha256sum -c ''{file}.sha256''' }
 }
 
-# Capitalizes the first word if it is a plain word, which a file name such as
-# sc2k_install.bat isn't
+# A file name, such as sc2k_install.bat, isn't a plain word, so it stays as it
+# is
 function Format-Sentence {
     param([string]$Text)
     if ($Text -cmatch '^[a-z]+(''[a-z]+)?(\s|$)') {
@@ -63,8 +46,6 @@ function Format-Sentence {
     $Text
 }
 
-# Splits a commit message into its Conventional Commits parts. A subject that
-# doesn't follow them has no type.
 function ConvertFrom-CommitMessage {
     param(
         [string]$Hash,
@@ -109,8 +90,7 @@ function ConvertFrom-CommitMessage {
     $commit
 }
 
-# Leaves out each commit that a later one in the list reverts, and the revert.
-# A revert of a commit from an earlier release stays.
+# A revert of a commit from an earlier release stays
 function Skip-RevertedCommit {
     param([object[]]$Commits)
     $skip = New-Object 'System.Collections.Generic.HashSet[string]'
@@ -136,7 +116,6 @@ function Skip-RevertedCommit {
     @($Commits | Where-Object { -not $skip.Contains($_.Hash) })
 }
 
-# The archives that the .sha256 files' lines name, in the order of $Files
 function Get-Download {
     param([string[]]$Lines, [object[]]$Kinds = $Files)
     $found = foreach ($line in $Lines) {
@@ -157,8 +136,6 @@ function Get-Download {
     @($found | Sort-Object -Property Order, Name)
 }
 
-# The README's first ## or ### heading about a quick start, installing or
-# downloading, or nothing
 function Get-InstallHeading {
     param([string]$Readme)
     $fenced = $false
@@ -179,7 +156,6 @@ function ConvertTo-Anchor {
     ($Heading.ToLowerInvariant() -replace '[^\w\- ]', '') -replace ' ', '-'
 }
 
-# A list item with a link to the commit. Without -Text, it is the subject.
 function Format-CommitLine {
     param(
         $Commit,
@@ -299,8 +275,7 @@ function Format-ReleaseNotes {
     ($parts -join "`n`n") + "`n"
 }
 
-# Runs git and returns its output lines, or nothing when it fails. The
-# arguments are splatted, so none may have a wildcard.
+# The arguments are splatted, so none may have a wildcard
 function Invoke-Git {
     param([string[]]$Arguments)
     # Under Stop, Windows PowerShell 5.1 throws on git's stderr even when it is
@@ -310,7 +285,6 @@ function Invoke-Git {
     if ($LASTEXITCODE -eq 0) { $out }
 }
 
-# The tag this release is compared with, or nothing for the first release
 function Get-PreviousTag {
     param([string]$Tag)
     # git fails when there is no earlier tag. Under Stop, Windows PowerShell 5.1
@@ -327,8 +301,8 @@ function Get-PreviousTag {
     if ($LASTEXITCODE -eq 0) { $previous }
 }
 
-# An annotated tag's message without its first line and its signature. A
-# lightweight tag has none: for-each-ref would give the tagged commit's message.
+# A lightweight tag has none: for-each-ref would give the tagged commit's
+# message
 function Get-TagMessage {
     param([string]$Tag)
     if ((Invoke-Git -Arguments 'for-each-ref', '--format=%(objecttype)', "refs/tags/$Tag") -ne 'tag') { return '' }
@@ -340,7 +314,6 @@ function Get-TagMessage {
     (@($kept) -join "`n").Trim()
 }
 
-# The commits in the release, oldest first
 function Get-ReleaseCommit {
     param([string]$Tag, [string]$PreviousTag)
     $range = if ($PreviousTag) { "$PreviousTag..$Tag" } else { $Tag }
