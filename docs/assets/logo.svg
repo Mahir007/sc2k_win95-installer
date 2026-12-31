@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <clipPath id="disc"><ellipse cx="60" cy="90" rx="55" ry="33"/></clipPath>
+  <mask id="gap"><path d="M0 0H128V128H0Z" fill="#fff"/><path d="M3 95H33V125H3Z" stroke="#000" stroke-width="6" stroke-linejoin="round"/></mask>
+  <g mask="url(#gap)">
+    <ellipse cx="60" cy="90" rx="58" ry="36" fill="#5B6775"/>
+    <ellipse cx="60" cy="90" rx="55" ry="33" fill="#C6CDD5"/>
+    <g clip-path="url(#disc)">
+      <path d="M60 90 18 48 4 54Z" fill="#C9A227"/>
+      <path d="M60 90 4 54 -6 61Z" fill="#4DBB55"/>
+      <path d="M60 90 -6 61 -14 70Z" fill="#1C9E94"/>
+      <path d="M60 90 -14 70 -17 77Z" fill="#FFD836"/>
+      <path d="M60 90 -17 77 -19 84Z" fill="#4FD3EE"/>
+      <path d="M60 90 -19 84 -20 92Z" fill="#4DBB55"/>
+      <path d="M60 90 -17 104 1 123Z" fill="#E04FC0"/>
+      <path d="M60 90 1 123 13 130Z" fill="#C9A227"/>
+      <path d="M60 90 30 136 90 136Z" fill="#FFFFFF"/>
+      <path d="M60 90 116 126 126 118Z" fill="#C9A227"/>
+      <path d="M60 90 126 118 133 110Z" fill="#4DBB55"/>
+      <path d="M60 90 133 110 139 97Z" fill="#1C9E94"/>
+      <path d="M60 90 139 97 140 90Z" fill="#4DBB55"/>
+      <path d="M60 90 140 90 139 82Z" fill="#C9A227"/>
+      <path d="M60 90 135 73 130 66Z" fill="#8A4FC4"/>
+      <path d="M60 90 130 66 85 42Z" fill="#39424E"/>
+    </g>
+    <ellipse cx="60" cy="98" rx="24" ry="10" fill="#39424E"/>
+    <path d="M58.5 7H61.5V21H58.5Z" fill="#5B6775"/>
+    <path d="M31 40 43 21H77L89 40Z" fill="#39424E"/>
+    <path d="M37 40 46 25.5H74L83 40Z" fill="#76818D"/>
+    <path d="M58.5 21H61.5V32H58.5Z" fill="#39424E"/>
+    <path d="M31 40H89L77 102H43Z" fill="#DDE2E7"/>
+    <path d="M79 40H89L77 102H70Z" fill="#A5AFBA"/>
+    <path d="M31 40H89L88 45H32Z" fill="#F4F6F8"/>
+    <path d="M38 51H82M38 59H82M42 67H78M42 75H78M42 83H78M46 91H74" stroke="#39424E" stroke-width="4" stroke-dasharray="4"/>
+    <path d="M56 96H64V102H56Z" fill="#39424E"/>
+  </g>
+  <g stroke="#FF3B30" stroke-linecap="round">
+    <path d="M60 7h0M43 21h0M77 21h0M31 39h0M89 39h0" stroke-width="13" opacity=".25"/>
+    <path d="M60 7h0M43 21h0M77 21h0M31 39h0M89 39h0" stroke-width="7"/>
+  </g>
+  <path d="M105 12.5a7 7 0 1 0-14 0 7 7 0 0 0 14 0V17Q105 28 93.5 28M125 6H114L113 16.5Q124 12 124 20.5 124 29 111.5 27.5" fill="none" stroke="#E0241B" stroke-width="5.5"/>
+  <path d="M3 95H17V109H3ZM19 95H33V109H19ZM3 111H17V125H3ZM19 111H33V125H19Z" fill="#0078D4"/>
+</svg>

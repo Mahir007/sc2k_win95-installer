@@ -1,7 +1,13 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" width="128" alt="">
+
 # sc2k_win95-installer
 
 Installs the Windows 95 version of SimCity 2000: Special Edition on Windows 10
 and 11 from an ISO of the original CD.
+
+</div>
 
 ## Quick start
 
