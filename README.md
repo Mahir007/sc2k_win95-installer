@@ -9,6 +9,8 @@ and 11 from an ISO of the original CD.
 
 </div>
 
+![The installer in a Windows Terminal tab, asking for a company name](docs/assets/screenshot.png)
+
 ## Quick start
 
 1. Download [sc2k_install.zip](https://github.com/Mahir007/sc2k_win95-installer/releases/latest/download/sc2k_install.zip)
