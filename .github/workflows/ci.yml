@@ -142,7 +142,7 @@ jobs:
   # script in it starts under both PowerShells and says its version.
   check:
     needs: build
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 5
     steps:
       - uses: actions/download-artifact@v8

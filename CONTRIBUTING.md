@@ -88,8 +88,8 @@ git push origin v1.0.0
 The script in the repository says its version is `0.0.0-dev`. CI puts a
 version in a copy of it, packs that copy and `LICENSE` into `sc2k_install.zip`
 with its SHA-256 in `sc2k_install.zip.sha256`, and checks that the copy in the
-archive starts under both PowerShells on Windows. On a branch the version is
-`0.0.0-dev+<commit>`, and the archive is kept for a day as the run's
+archive starts under both PowerShells on Windows Server 2022. On a branch the
+version is `0.0.0-dev+<commit>`, and the archive is kept for a day as the run's
 `release-windows` artifact.
 
 The release workflow runs CI with the tag's version, then creates a GitHub
