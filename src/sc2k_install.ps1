@@ -1,3 +1,5 @@
+#Requires -Version 5.1
+
 <#
 .SYNOPSIS
 Installs or uninstalls the Windows 95 version of SimCity 2000 Special Edition.
