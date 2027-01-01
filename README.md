@@ -26,6 +26,22 @@ and 11 from an ISO of the original CD.
 Launch the game from Start Menu > Maxis > SimCity 2000, or from the desktop
 shortcut if you chose to create one.
 
+## Requirements
+
+- 64-bit Windows 10 or 11
+- Windows PowerShell 5.1
+- .NET Framework 4.8
+
+PowerShell 5.1 and .NET Framework 4.8 come with Windows 11, and with Windows 10
+from version 1903.
+
+> [!NOTE]
+> Windows 7 SP1 and 8.1 aren't officially supported, but the script also runs on
+> the 64-bit versions once
+> [PowerShell 5.1](https://www.microsoft.com/en-us/download/details.aspx?id=54616)
+> and [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
+> are installed.
+
 ## Usage
 
 From a PowerShell or Command Prompt window:

@@ -89,3 +89,16 @@ Last run: 28 October 2026, at `e3b28dc`, in a Windows 11 VM with the USA
       `SimCity.exe` or `WinScurk.exe`
 - [x] `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\SimCity2000CDv1`
       is gone
+
+## Windows 7 SP1 and 8.1 (unofficial)
+
+Checked on 31 December 2026 in 64-bit VMs with PowerShell 5.1 installed, and
+.NET Framework 4.8 on Windows 7. Signed in as the built-in Administrator, so
+there was no UAC prompt.
+
+- [x] Install with `-Iso`
+- [x] The uninstall entry's `DisplayVersion` is `1.00`
+- [x] Uninstall removes the game, `C:\DATA` and the uninstall entry
+- [x] Windows 7: the game launches with intro movies and shows the names
+- [ ] Windows 8.1: the game launches with intro movies and shows the names
+- [ ] Accept the UAC prompt: the elevated window opens
