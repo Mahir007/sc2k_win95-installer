@@ -220,7 +220,8 @@ Describe 'Install and uninstall' -Skip:($env:OS -ne 'Windows_NT') {
                 UninstIcon = Join-Path $isoDir '1.ico'
             }
             New-Item -ItemType Directory -Path (Join-Path $extracted.SC2K 'CITIES'), $extracted.GOODIES, $extracted.DATA -Force | Out-Null
-            foreach ($file in 'SIMCITY.EXE', 'WINSCURK.EXE', 'CITIES\SHIPPED.SC2', 'CITIES\EDITED.SC2') {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot '..\vendor\SC2KRepainter\SC2KRepainter.exe') -Destination (Join-Path $extracted.SC2K 'SIMCITY.EXE')
+            foreach ($file in 'WINSCURK.EXE', 'CITIES\SHIPPED.SC2', 'CITIES\EDITED.SC2') {
                 Set-Content -LiteralPath (Join-Path $extracted.SC2K $file) -Value $file
             }
             Set-Content -LiteralPath (Join-Path $extracted.DATA 'INTRO.SMK') -Value 'movie'
@@ -249,6 +250,7 @@ Describe 'Install and uninstall' -Skip:($env:OS -ne 'Windows_NT') {
         (Get-Item (Join-Path $paths.ClassesKey '.sc2')).GetValue('') | Should -Be 'SimCity2000.Document.City'
         $entry = Get-ItemProperty $paths.UninstallKey
         $entry.DisplayName | Should -Be $UninstallDisplayName
+        $entry.DisplayVersion | Should -Be '1.0.0.0'
         $entry.NoModify | Should -Be 1
         (Get-ExistingInstall $paths).Version | Should -Be $ScriptVersion
         # The game's path, install, mayor, company, patch
@@ -279,6 +281,13 @@ Describe 'Install and uninstall' -Skip:($env:OS -ne 'Windows_NT') {
         $layers.'C:\Other\Other.exe' | Should -Be '256Color'
         Join-Path $paths.MaxisKey 'SimCity 3000' | Should -Exist
         $otherShortcut | Should -Exist
+    }
+
+    It 'finds the version of an installer that put it in DisplayVersion' {
+        New-Item -Path $paths.UninstallKey -Force | Out-Null
+        New-ItemProperty -Path $paths.UninstallKey -Name 'DisplayVersion' -Value '1.0.1' | Out-Null
+
+        (Get-ExistingInstall $paths).Version | Should -Be '1.0.1'
     }
 
     It 'removes what it installed when a step fails' {

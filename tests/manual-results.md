@@ -4,7 +4,7 @@ The Pester tests can't run a real install: that needs the CD's ISO, a UAC
 prompt and SC2000X. These are the checks done by hand on Windows instead.
 
 Last run: 28 October 2026, at `e3b28dc`, in a Windows 11 VM with the USA
-1998 rerelease ISO. Every item passed.
+1998 rerelease ISO. Every ticked item passed.
 
 ## Install
 
@@ -53,8 +53,9 @@ Last run: 28 October 2026, at `e3b28dc`, in a Windows 11 VM with the USA
 
 ## Settings > Apps entry
 
-- [x] Shows `SimCity 2000® Special Edition`, publisher `Maxis, Inc.`, version,
-      size and the game's icon
+- [x] Shows `SimCity 2000® Special Edition`, publisher `Maxis, Inc.`, size and
+      the game's icon
+- [ ] Shows the game's version, `1.00`
 - [x] Offers Uninstall only, no Modify or Repair
 
 ## File types and App Paths

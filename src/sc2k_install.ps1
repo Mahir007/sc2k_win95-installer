@@ -251,9 +251,10 @@ function Get-ExistingInstall {
     param($Paths)
 
     if (-not (Test-Path $Paths.UninstallKey)) { return $null }
-    [pscustomobject]@{
-        Version = (Get-ItemProperty $Paths.UninstallKey).DisplayVersion
-    }
+    $entry = Get-ItemProperty $Paths.UninstallKey
+    $version = $entry.InstallerVersion
+    if (-not $version) { $version = $entry.DisplayVersion }
+    [pscustomobject]@{ Version = $version }
 }
 
 function Test-LinkPointsTo {
@@ -879,12 +880,13 @@ function Install-Game {
     New-Item -Path $Paths.UninstallKey -Force | Out-Null
     $sizeKb = [int]((Get-ChildItem -LiteralPath $Paths.InstallDir -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1KB)
     $entry = @{
-        DisplayName     = $UninstallDisplayName
-        DisplayVersion  = $ScriptVersion
-        DisplayIcon     = $Paths.PatchedExe
-        Publisher       = 'Maxis, Inc.'
-        InstallLocation = $Paths.InstallDir
-        UninstallString = "`"$powershellExe`" $uninstallArgs"
+        DisplayName      = $UninstallDisplayName
+        DisplayVersion   = (Get-Item -LiteralPath $Paths.GameExe).VersionInfo.ProductVersion
+        InstallerVersion = $ScriptVersion
+        DisplayIcon      = $Paths.PatchedExe
+        Publisher        = 'Maxis, Inc.'
+        InstallLocation  = $Paths.InstallDir
+        UninstallString  = "`"$powershellExe`" $uninstallArgs"
     }
     foreach ($key in $entry.Keys) {
         New-ItemProperty -Path $Paths.UninstallKey -Name $key -Value $entry[$key] -PropertyType String -Force | Out-Null
